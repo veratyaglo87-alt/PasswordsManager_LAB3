@@ -50,6 +50,10 @@ class PasswordManager:
         password = simpledialog.askstring("Вход", "Мастер-пароль:", show="*", parent=root)
         if not password:
             root.destroy(); return
+        if not VAULT_FILE.exists():
+            confirmation = simpledialog.askstring("Подтверждение", "Повтори мастер-пароль:", show="*", parent=root)
+            if confirmation != password:
+                messagebox.showwarning("Пароль", "Пароли не совпали."); root.destroy(); return
         try:
             self.vault = PasswordVault(password)
         except (InvalidToken, KeyError, ValueError, OSError, json.JSONDecodeError):

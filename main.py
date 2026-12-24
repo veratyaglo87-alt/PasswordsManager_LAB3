@@ -62,12 +62,20 @@ class PasswordManager:
         self.items = tk.Listbox(root); self.items.pack(fill="both", expand=True, padx=12, pady=6)
         self.refresh()
         ttk.Button(root, text="Показать пароль", command=self.show_selected).pack(pady=3)
+        ttk.Button(root, text="Удалить запись", command=self.delete_selected).pack(pady=3)
 
     def show_selected(self):
         selection = self.items.curselection()
         if selection:
             item = self.vault.entries[selection[0]]
             messagebox.showinfo(item["site"], f"Логин: {item['login']}\nПароль: {item['password']}")
+
+    def delete_selected(self):
+        selection = self.items.curselection()
+        if selection and messagebox.askyesno("Удаление", "Удалить выбранную запись?"):
+            self.vault.entries.pop(selection[0])
+            self.vault.save()
+            self.refresh()
 
     def add(self):
         site, login, secret = self.site.get().strip(), self.login.get().strip(), self.secret.get()
